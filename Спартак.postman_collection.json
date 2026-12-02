@@ -1,0 +1,184 @@
+{
+  "info": {
+    "name": "ЛР-4 — Спартак",
+    "description": "Запустите npm start в папке lab4. Выполняйте запросы по порядку. POST сохраняет ID тестового игрока для последующих запросов.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Список игроков",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/players",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "players"
+          ]
+        },
+        "header": []
+      }
+    },
+    {
+      "name": "2. Фильтр по позиции",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/players?position=Защитник",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "players"
+          ],
+          "query": [
+            {
+              "key": "position",
+              "value": "Защитник"
+            }
+          ]
+        },
+        "header": []
+      }
+    },
+    {
+      "name": "3. Добавить тестового игрока",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "{{baseUrl}}/players",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "players"
+          ]
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Тестовый игрок\",\n  \"position\": \"Вратарь\",\n  \"src\": \"test.jpg\",\n  \"text\": \"Запись для демонстрации\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 201) {",
+              "  pm.collectionVariables.set(\"playerId\", String(pm.response.json().id));",
+              "} else {",
+              "  pm.collectionVariables.set(\"playerId\", \"__create_player_first__\");",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Получить игрока по ID",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/players/{{playerId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "players",
+            "{{playerId}}"
+          ]
+        },
+        "header": []
+      }
+    },
+    {
+      "name": "5. Изменить описание",
+      "request": {
+        "method": "PATCH",
+        "url": {
+          "raw": "{{baseUrl}}/players/{{playerId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "players",
+            "{{playerId}}"
+          ]
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"text\": \"Описание обновлено\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "6. Удалить тестового игрока",
+      "request": {
+        "method": "DELETE",
+        "url": {
+          "raw": "{{baseUrl}}/players/{{playerId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "players",
+            "{{playerId}}"
+          ]
+        },
+        "header": []
+      }
+    },
+    {
+      "name": "7. Проверить удаление (404)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/players/{{playerId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "players",
+            "{{playerId}}"
+          ]
+        },
+        "header": []
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "playerId",
+      "value": "__create_player_first__"
+    }
+  ]
+}
