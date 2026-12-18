@@ -17,7 +17,18 @@ app.use((req, res, next) => {
     next();
 });
 
+if (process.env.LAB5_CORS === '1') {
+    app.use('/players', (req, res, next) => {
+        if (req.get('Origin') === 'http://127.0.0.1:5500') {
+            res.set('Access-Control-Allow-Origin', 'http://127.0.0.1:5500');
+        }
+        res.vary('Origin');
+        next();
+    });
+}
+
 app.use('/players', playersRouter);
+app.use(express.static(path.join(__dirname, '../public')));
 
 app.use((req, res) => {
     res.status(404).json({ error: 'Маршрут не найден' });
